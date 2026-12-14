@@ -1,0 +1,1100 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>ZYNX | Tally Integration</title>
+
+    <link rel="stylesheet" href="tally.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+<div class="app-container">
+
+    <!-- SIDEBAR -->
+
+    <aside class="sidebar">
+
+        <div class="logo">
+            <div class="logo-icon">Z</div>
+            <span class="logo-text">ZYNX</span>
+        </div>
+
+        <div class="nav-section">
+
+            <p class="nav-title">MAIN MENU</p>
+
+            <a href="index.html" class="nav-link">
+                <span class="nav-icon">⌂</span>
+                Dashboard
+            </a>
+
+            <a href="crm.html" class="nav-link">
+                <span class="nav-icon">👥</span>
+                CRM
+            </a>
+
+            <a href="hrms.html" class="nav-link">
+                <span class="nav-icon">🏢</span>
+                HRMS
+            </a>
+
+            <a href="erp.html" class="nav-link">
+                <span class="nav-icon">📦</span>
+                ERP
+            </a>
+
+            <a href="voice-agents.html" class="nav-link">
+                <span class="nav-icon">🎙️</span>
+                AI Voice Agents
+            </a>
+
+            <a href="tally.html" class="nav-link active">
+                <span class="nav-icon">🧾</span>
+                Tally Integration
+            </a>
+
+        </div>
+
+        <div class="nav-section">
+
+            <p class="nav-title">MANAGEMENT</p>
+
+            <a href="#" class="nav-link">
+                <span class="nav-icon">📊</span>
+                Analytics
+            </a>
+
+            <a href="#" class="nav-link">
+                <span class="nav-icon">🔐</span>
+                Security
+            </a>
+
+            <a href="#" class="nav-link">
+                <span class="nav-icon">⚙️</span>
+                Settings
+            </a>
+
+        </div>
+
+        <div class="sidebar-bottom">
+
+            <div class="user-profile">
+
+                <div class="user-avatar">S</div>
+
+                <div class="user-info">
+                    <h4>Admin User</h4>
+                    <p>Super Administrator</p>
+                </div>
+
+            </div>
+
+        </div>
+
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+
+    <main class="main-content">
+
+        <!-- TOPBAR -->
+
+        <header class="topbar">
+
+            <div class="page-heading">
+
+                <h1>Tally Integration</h1>
+
+                <p>Connect, synchronise and manage your Tally Prime accounting data.</p>
+
+            </div>
+
+            <div class="topbar-actions">
+
+                <button class="icon-btn menu-toggle" id="menuToggle">☰</button>
+
+                <button class="icon-btn" id="notificationBtn">🔔</button>
+
+                <button class="icon-btn" id="settingsBtn">⚙️</button>
+
+                <button class="btn btn-primary" id="connectTallyBtn">
+                    + Connect Tally
+                </button>
+
+            </div>
+
+        </header>
+
+
+        <!-- INTRO BANNER -->
+
+        <section class="page-intro">
+
+            <span class="intro-tag">ZYNX ACCOUNTING CONNECT</span>
+
+            <h2>One Connection. Complete Accounting Control.</h2>
+
+            <p>
+                Connect Tally Prime with ZYNX to manage companies, ledgers,
+                vouchers, GST reports and financial information from one
+                centralised business dashboard.
+            </p>
+
+            <div class="intro-actions">
+
+                <button class="btn btn-primary" id="setupConnectionBtn">
+                    Setup Integration →
+                </button>
+
+                <button class="btn btn-secondary" id="documentationBtn">
+                    View Documentation
+                </button>
+
+            </div>
+
+        </section>
+
+
+        <!-- CONNECTION STATUS -->
+
+        <section class="connection-panel">
+
+            <div class="connection-left">
+
+                <div class="tally-logo">T</div>
+
+                <div>
+
+                    <h3>Tally Prime Connection</h3>
+
+                    <p id="connectionDescription">
+                        Your Tally integration connection status
+                    </p>
+
+                    <div class="connection-status">
+
+                        <span class="status status-inactive" id="connectionStatus">
+                            Disconnected
+                        </span>
+
+                        <span class="connection-detail">
+                            Local Connection
+                        </span>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="connection-right">
+
+                <button class="btn btn-primary" id="testConnectionBtn">
+                    Test Connection
+                </button>
+
+                <button class="btn btn-secondary" id="disconnectBtn">
+                    Disconnect
+                </button>
+
+            </div>
+
+        </section>
+
+
+        <!-- STATISTICS -->
+
+        <section class="stats-grid">
+
+            <div class="stat-card">
+
+                <div class="stat-top">
+
+                    <div class="stat-icon">🏢</div>
+
+                    <span class="stat-change">Companies</span>
+
+                </div>
+
+                <h3 id="totalCompanies">03</h3>
+
+                <p>Connected Companies</p>
+
+            </div>
+
+
+            <div class="stat-card">
+
+                <div class="stat-top">
+
+                    <div class="stat-icon">📒</div>
+
+                    <span class="stat-change">Ledgers</span>
+
+                </div>
+
+                <h3 id="totalLedgers">1,248</h3>
+
+                <p>Total Ledger Records</p>
+
+            </div>
+
+
+            <div class="stat-card">
+
+                <div class="stat-top">
+
+                    <div class="stat-icon">🧾</div>
+
+                    <span class="stat-change">Vouchers</span>
+
+                </div>
+
+                <h3 id="totalVouchers">8,562</h3>
+
+                <p>Total Vouchers</p>
+
+            </div>
+
+
+            <div class="stat-card">
+
+                <div class="stat-top">
+
+                    <div class="stat-icon">🔄</div>
+
+                    <span class="stat-change">Synchronisation</span>
+
+                </div>
+
+                <h3 id="syncPercentage">98%</h3>
+
+                <p>Sync Success Rate</p>
+
+            </div>
+
+        </section>
+
+
+        <!-- COMPANY MANAGEMENT -->
+
+        <section class="section">
+
+            <div class="section-header">
+
+                <div>
+
+                    <h2>Company Management</h2>
+
+                    <p>Manage your connected Tally companies.</p>
+
+                </div>
+
+                <div class="section-actions">
+
+                    <button class="btn btn-secondary" id="refreshCompanies">
+                        ↻ Refresh
+                    </button>
+
+                    <button class="btn btn-primary" id="addCompanyBtn">
+                        + Add Company
+                    </button>
+
+                </div>
+
+            </div>
+
+
+            <div class="company-grid" id="companyGrid">
+
+                <div class="company-card">
+
+                    <div class="company-card-top">
+
+                        <div class="company-icon">🏢</div>
+
+                        <span class="status status-active">
+                            Connected
+                        </span>
+
+                    </div>
+
+                    <h3>ABC Enterprises</h3>
+
+                    <p>Financial Year: 2026–27</p>
+
+                    <div class="company-details">
+
+                        <span>📒 420 Ledgers</span>
+
+                        <span>🧾 2,150 Vouchers</span>
+
+                    </div>
+
+                    <div class="company-footer">
+
+                        <span>Last Sync: Today</span>
+
+                        <button class="text-btn" data-company="ABC Enterprises">
+                            Manage →
+                        </button>
+
+                    </div>
+
+                </div>
+
+
+                <div class="company-card">
+
+                    <div class="company-card-top">
+
+                        <div class="company-icon">🏭</div>
+
+                        <span class="status status-active">
+                            Connected
+                        </span>
+
+                    </div>
+
+                    <h3>XYZ Industries</h3>
+
+                    <p>Financial Year: 2026–27</p>
+
+                    <div class="company-details">
+
+                        <span>📒 518 Ledgers</span>
+
+                        <span>🧾 3,250 Vouchers</span>
+
+                    </div>
+
+                    <div class="company-footer">
+
+                        <span>Last Sync: Today</span>
+
+                        <button class="text-btn" data-company="XYZ Industries">
+                            Manage →
+                        </button>
+
+                    </div>
+
+                </div>
+
+
+                <div class="company-card">
+
+                    <div class="company-card-top">
+
+                        <div class="company-icon">🏪</div>
+
+                        <span class="status status-inactive">
+                            Offline
+                        </span>
+
+                    </div>
+
+                    <h3>Modern Retail Store</h3>
+
+                    <p>Financial Year: 2026–27</p>
+
+                    <div class="company-details">
+
+                        <span>📒 310 Ledgers</span>
+
+                        <span>🧾 3,162 Vouchers</span>
+
+                    </div>
+
+                    <div class="company-footer">
+
+                        <span>Last Sync: Yesterday</span>
+
+                        <button class="text-btn" data-company="Modern Retail Store">
+                            Manage →
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- SYNC MANAGEMENT -->
+
+        <section class="section">
+
+            <div class="section-header">
+
+                <div>
+
+                    <h2>Synchronisation Centre</h2>
+
+                    <p>Manage accounting data synchronisation.</p>
+
+                </div>
+
+                <button class="btn btn-primary" id="syncAllBtn">
+                    ↻ Sync All Data
+                </button>
+
+            </div>
+
+
+            <div class="sync-grid">
+
+                <div class="sync-card">
+
+                    <div class="sync-icon">📒</div>
+
+                    <h3>Ledger Sync</h3>
+
+                    <p>Synchronise account ledgers and groups.</p>
+
+                    <div class="sync-info">
+
+                        <span>Last Sync</span>
+
+                        <strong>Today, 10:30 AM</strong>
+
+                    </div>
+
+                    <button class="btn btn-secondary sync-btn" data-sync="Ledgers">
+                        Sync Ledgers
+                    </button>
+
+                </div>
+
+
+                <div class="sync-card">
+
+                    <div class="sync-icon">🧾</div>
+
+                    <h3>Voucher Sync</h3>
+
+                    <p>Synchronise sales, purchase, receipt and payment vouchers.</p>
+
+                    <div class="sync-info">
+
+                        <span>Last Sync</span>
+
+                        <strong>Today, 10:25 AM</strong>
+
+                    </div>
+
+                    <button class="btn btn-secondary sync-btn" data-sync="Vouchers">
+                        Sync Vouchers
+                    </button>
+
+                </div>
+
+
+                <div class="sync-card">
+
+                    <div class="sync-icon">📦</div>
+
+                    <h3>Inventory Sync</h3>
+
+                    <p>Synchronise stock items, groups and godowns.</p>
+
+                    <div class="sync-info">
+
+                        <span>Last Sync</span>
+
+                        <strong>Today, 09:45 AM</strong>
+
+                    </div>
+
+                    <button class="btn btn-secondary sync-btn" data-sync="Inventory">
+                        Sync Inventory
+                    </button>
+
+                </div>
+
+
+                <div class="sync-card">
+
+                    <div class="sync-icon">👥</div>
+
+                    <h3>Party Sync</h3>
+
+                    <p>Synchronise customers, suppliers and party accounts.</p>
+
+                    <div class="sync-info">
+
+                        <span>Last Sync</span>
+
+                        <strong>Today, 09:30 AM</strong>
+
+                    </div>
+
+                    <button class="btn btn-secondary sync-btn" data-sync="Parties">
+                        Sync Parties
+                    </button>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- FINANCIAL REPORTS -->
+
+        <section class="section">
+
+            <div class="section-header">
+
+                <div>
+
+                    <h2>Financial Reports</h2>
+
+                    <p>Access important accounting reports.</p>
+
+                </div>
+
+                <select class="filter-select" id="reportPeriod">
+
+                    <option value="current">Current Financial Year</option>
+
+                    <option value="previous">Previous Financial Year</option>
+
+                    <option value="monthly">This Month</option>
+
+                </select>
+
+            </div>
+
+
+            <div class="report-grid">
+
+                <div class="report-card">
+
+                    <div class="report-icon">📊</div>
+
+                    <h3>Profit & Loss</h3>
+
+                    <p>View income, expenses and net profit.</p>
+
+                    <button class="text-btn report-btn" data-report="Profit & Loss">
+                        View Report →
+                    </button>
+
+                </div>
+
+
+                <div class="report-card">
+
+                    <div class="report-icon">⚖️</div>
+
+                    <h3>Balance Sheet</h3>
+
+                    <p>View assets, liabilities and capital.</p>
+
+                    <button class="text-btn report-btn" data-report="Balance Sheet">
+                        View Report →
+                    </button>
+
+                </div>
+
+
+                <div class="report-card">
+
+                    <div class="report-icon">📒</div>
+
+                    <h3>Trial Balance</h3>
+
+                    <p>Review debit and credit balances.</p>
+
+                    <button class="text-btn report-btn" data-report="Trial Balance">
+                        View Report →
+                    </button>
+
+                </div>
+
+
+                <div class="report-card">
+
+                    <div class="report-icon">🧾</div>
+
+                    <h3>GST Reports</h3>
+
+                    <p>Access GST sales, purchases and tax summaries.</p>
+
+                    <button class="text-btn report-btn" data-report="GST Reports">
+                        View Report →
+                    </button>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- GST MANAGEMENT -->
+
+        <section class="section">
+
+            <div class="section-header">
+
+                <div>
+
+                    <h2>GST Management</h2>
+
+                    <p>Monitor GST-related accounting information.</p>
+
+                </div>
+
+                <button class="btn btn-secondary" id="gstDetailsBtn">
+                    GST Settings
+                </button>
+
+            </div>
+
+
+            <div class="gst-grid">
+
+                <div class="gst-card">
+
+                    <span>Output GST</span>
+
+                    <h3>₹ 2,45,800</h3>
+
+                    <p>Tax collected on sales</p>
+
+                </div>
+
+
+                <div class="gst-card">
+
+                    <span>Input GST</span>
+
+                    <h3>₹ 1,28,450</h3>
+
+                    <p>Tax paid on purchases</p>
+
+                </div>
+
+
+                <div class="gst-card">
+
+                    <span>Net GST Payable</span>
+
+                    <h3>₹ 1,17,350</h3>
+
+                    <p>Illustrative balance</p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- RECENT SYNC ACTIVITY -->
+
+        <section class="section">
+
+            <div class="section-header">
+
+                <div>
+
+                    <h2>Recent Sync Activity</h2>
+
+                    <p>Track your recent synchronisation operations.</p>
+
+                </div>
+
+                <button class="btn btn-secondary" id="viewAllActivity">
+                    View All
+                </button>
+
+            </div>
+
+
+            <div class="table-container">
+
+                <table>
+
+                    <thead>
+
+                        <tr>
+
+                            <th>SYNC ID</th>
+
+                            <th>COMPANY</th>
+
+                            <th>DATA TYPE</th>
+
+                            <th>DATE & TIME</th>
+
+                            <th>RECORDS</th>
+
+                            <th>STATUS</th>
+
+                        </tr>
+
+                    </thead>
+
+
+                    <tbody id="syncHistoryTable">
+
+                        <tr>
+
+                            <td>#SYNC1024</td>
+
+                            <td>ABC Enterprises</td>
+
+                            <td>Ledgers</td>
+
+                            <td>11 Dec 2026, 10:30 AM</td>
+
+                            <td>120</td>
+
+                            <td>
+                                <span class="status status-active">Success</span>
+                            </td>
+
+                        </tr>
+
+
+                        <tr>
+
+                            <td>#SYNC1023</td>
+
+                            <td>XYZ Industries</td>
+
+                            <td>Vouchers</td>
+
+                            <td>11 Dec 2026, 10:25 AM</td>
+
+                            <td>250</td>
+
+                            <td>
+                                <span class="status status-active">Success</span>
+                            </td>
+
+                        </tr>
+
+
+                        <tr>
+
+                            <td>#SYNC1022</td>
+
+                            <td>Modern Retail Store</td>
+
+                            <td>Inventory</td>
+
+                            <td>10 Dec 2026, 04:15 PM</td>
+
+                            <td>85</td>
+
+                            <td>
+                                <span class="status status-inactive">Failed</span>
+                            </td>
+
+                        </tr>
+
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+
+        <!-- INTEGRATION SETTINGS -->
+
+        <section class="section">
+
+            <div class="section-header">
+
+                <div>
+
+                    <h2>Integration Configuration</h2>
+
+                    <p>Configure your Tally connection preferences.</p>
+
+                </div>
+
+            </div>
+
+
+            <div class="settings-panel">
+
+                <div class="settings-grid">
+
+                    <div class="form-group">
+
+                        <label>Tally Server Address</label>
+
+                        <input
+                            type="text"
+                            class="form-control"
+                            id="serverAddress"
+                            placeholder="http://localhost:9000"
+                            value="http://localhost:9000"
+                        >
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label>Connection Port</label>
+
+                        <input
+                            type="number"
+                            class="form-control"
+                            id="serverPort"
+                            value="9000"
+                            placeholder="9000"
+                        >
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label>Synchronisation Frequency</label>
+
+                        <select class="form-control" id="syncFrequency">
+
+                            <option value="manual">Manual</option>
+
+                            <option value="15">Every 15 Minutes</option>
+
+                            <option value="30">Every 30 Minutes</option>
+
+                            <option value="60">Every Hour</option>
+
+                        </select>
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label>Data Direction</label>
+
+                        <select class="form-control" id="syncDirection">
+
+                            <option value="both">Two-way Sync</option>
+
+                            <option value="tally">Tally to ZYNX</option>
+
+                            <option value="zynx">ZYNX to Tally</option>
+
+                        </select>
+
+                    </div>
+
+                </div>
+
+
+                <div class="settings-footer">
+
+                    <button class="btn btn-primary" id="saveIntegrationSettings">
+                        Save Configuration
+                    </button>
+
+                    <button class="btn btn-secondary" id="resetIntegrationSettings">
+                        Reset
+                    </button>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- FOOTER -->
+
+        <footer class="footer">
+
+            <p>© 2026 ZYNX AI Business System. All rights reserved.</p>
+
+            <p>Tally Integration Module · Version 1.0</p>
+
+        </footer>
+
+    </main>
+
+</div>
+
+
+<!-- CONNECT TALLY MODAL -->
+
+<div class="modal" id="connectModal">
+
+    <div class="modal-content">
+
+        <div class="modal-header">
+
+            <h2>Connect Tally Prime</h2>
+
+            <button class="close-modal" id="closeConnectModal">
+                ×
+            </button>
+
+        </div>
+
+
+        <form id="connectTallyForm">
+
+            <div class="form-group">
+
+                <label>Connection Name</label>
+
+                <input
+                    type="text"
+                    class="form-control"
+                    id="connectionName"
+                    placeholder="My Tally Connection"
+                    required
+                >
+
+            </div>
+
+
+            <div class="form-group">
+
+                <label>Tally Server URL</label>
+
+                <input
+                    type="text"
+                    class="form-control"
+                    id="tallyServerUrl"
+                    placeholder="http://localhost:9000"
+                    required
+                >
+
+            </div>
+
+
+            <div class="form-group">
+
+                <label>Company Name</label>
+
+                <input
+                    type="text"
+                    class="form-control"
+                    id="tallyCompanyName"
+                    placeholder="Enter company name"
+                    required
+                >
+
+            </div>
+
+
+            <div class="modal-actions">
+
+                <button type="button" class="btn btn-secondary" id="cancelConnect">
+                    Cancel
+                </button>
+
+                <button type="submit" class="btn btn-primary">
+                    Connect Now
+                </button>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+
+<!-- COMPANY MODAL -->
+
+<div class="modal" id="companyModal">
+
+    <div class="modal-content">
+
+        <div class="modal-header">
+
+            <h2>Add New Company</h2>
+
+            <button class="close-modal" id="closeCompanyModal">
+                ×
+            </button>
+
+        </div>
+
+
+        <form id="companyForm">
+
+            <div class="form-group">
+
+                <label>Company Name</label>
+
+                <input
+                    type="text"
+                    class="form-control"
+                    id="newCompanyName"
+                    placeholder="Enter company name"
+                    required
+                >
+
+            </div>
+
+
+            <div class="form-group">
+
+                <label>Financial Year</label>
+
+                <select class="form-control" id="newFinancialYear">
+
+                    <option value="2026-27">2026-27</option>
+
+                    <option value="2025-26">2025-26</option>
+
+                    <option value="2024-25">2024-25</option>
+
+                </select>
+
+            </div>
+
+
+            <div class="modal-actions">
+
+                <button type="button" class="btn btn-secondary" id="cancelCompany">
+                    Cancel
+                </button>
+
+                <button type="submit" class="btn btn-primary">
+                    Add Company
+                </button>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+
+<!-- JAVASCRIPT -->
+
+<script src="tally.js"></script>
+
+</body>
+</html>
