@@ -1,0 +1,576 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ZYNX HRMS | Human Resource Management</title>
+
+    <link rel="stylesheet" href="hrms.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+<div class="hrms-layout">
+
+    <!-- SIDEBAR -->
+    <aside class="hrms-sidebar">
+
+        <a href="index.html" class="hrms-logo">ZYN<span>X</span></a>
+
+        <div class="hrms-workspace">
+            <div class="hrms-workspace-icon">Z</div>
+            <div>
+                <strong>ZYNX Workspace</strong>
+                <small>HR Management</small>
+            </div>
+        </div>
+
+        <p class="hrms-menu-label">MAIN MENU</p>
+
+        <nav class="hrms-navigation">
+            <a href="index.html" class="hrms-nav-link"><span>⌂</span> Website Home</a>
+            <a href="crm.html" class="hrms-nav-link"><span>◈</span> CRM</a>
+            <a href="hrms.html" class="hrms-nav-link active"><span>♙</span> HRMS Dashboard</a>
+            <a href="erp.html" class="hrms-nav-link"><span>▦</span> ERP</a>
+            <a href="voice-agents.html" class="hrms-nav-link"><span>◉</span> AI Voice Agents</a>
+            <a href="tally.html" class="hrms-nav-link"><span>₹</span> Tally Integration</a>
+        </nav>
+
+        <p class="hrms-menu-label">HUMAN RESOURCES</p>
+
+        <nav class="hrms-navigation">
+            <a href="#employees" class="hrms-nav-link"><span>♧</span> Employees</a>
+            <a href="#attendance" class="hrms-nav-link"><span>◷</span> Attendance</a>
+            <a href="#leaves" class="hrms-nav-link"><span>▣</span> Leave Management</a>
+            <a href="#payroll" class="hrms-nav-link"><span>₹</span> Payroll</a>
+            <a href="#recruitment" class="hrms-nav-link"><span>♙</span> Recruitment</a>
+            <a href="#performance" class="hrms-nav-link"><span>↗</span> Performance</a>
+            <a href="#reports" class="hrms-nav-link"><span>▤</span> Reports</a>
+        </nav>
+
+        <div class="hrms-sidebar-bottom">
+            <div class="hrms-ai-card">
+                <div class="hrms-ai-icon">✦</div>
+                <strong>AI HR Assistant</strong>
+                <p>Get intelligent employee and HR insights.</p>
+                <button id="aiAssistantBtn">Open AI Assistant →</button>
+            </div>
+
+            <a href="index.html" class="hrms-nav-link"><span>↩</span> Back to Website</a>
+        </div>
+
+    </aside>
+
+
+    <!-- MAIN -->
+    <main class="hrms-main">
+
+        <!-- TOPBAR -->
+        <header class="hrms-topbar">
+
+            <div>
+                <h2>HRMS Dashboard</h2>
+                <p>Manage your workforce intelligently.</p>
+            </div>
+
+            <div class="hrms-top-actions">
+                <button class="hrms-icon-btn" aria-label="Notifications">♧</button>
+                <button class="hrms-icon-btn" aria-label="Messages">✉</button>
+
+                <div class="hrms-profile">
+                    <div class="hrms-avatar">SA</div>
+                    <div>
+                        <strong>Super Admin</strong>
+                        <small>HR Administrator</small>
+                    </div>
+                </div>
+            </div>
+
+        </header>
+
+
+        <!-- WELCOME -->
+        <section class="hrms-welcome">
+
+            <div>
+                <span class="hrms-tag">HUMAN CAPITAL OVERVIEW</span>
+                <h1>Welcome back, Admin! 👋</h1>
+                <p>Here's what's happening with your workforce today.</p>
+            </div>
+
+            <div class="hrms-welcome-actions">
+                <button class="hrms-outline-btn" id="exportEmployees">↓ Export Data</button>
+                <button class="hrms-primary-btn" id="addEmployeeBtn">+ Add Employee</button>
+            </div>
+
+        </section>
+
+
+        <!-- STATISTICS -->
+        <section class="hrms-stats">
+
+            <div class="hrms-stat-card">
+                <div class="hrms-stat-top">
+                    <span>Total Employees</span>
+                    <div class="hrms-stat-icon purple">♙</div>
+                </div>
+                <h2 id="totalEmployees">248</h2>
+                <p class="hrms-stat-positive">↑ 12.5% <span>vs last month</span></p>
+            </div>
+
+            <div class="hrms-stat-card">
+                <div class="hrms-stat-top">
+                    <span>Present Today</span>
+                    <div class="hrms-stat-icon green">✓</div>
+                </div>
+                <h2>218</h2>
+                <p class="hrms-stat-positive">87.9% <span>attendance rate</span></p>
+            </div>
+
+            <div class="hrms-stat-card">
+                <div class="hrms-stat-top">
+                    <span>On Leave</span>
+                    <div class="hrms-stat-icon orange">◷</div>
+                </div>
+                <h2>18</h2>
+                <p class="hrms-stat-neutral">Today <span>approved leaves</span></p>
+            </div>
+
+            <div class="hrms-stat-card">
+                <div class="hrms-stat-top">
+                    <span>Open Positions</span>
+                    <div class="hrms-stat-icon blue">♧</div>
+                </div>
+                <h2>12</h2>
+                <p class="hrms-stat-positive">↑ 3 <span>new positions</span></p>
+            </div>
+
+        </section>
+
+
+        <!-- ATTENDANCE + AI -->
+        <section class="hrms-middle-grid">
+
+            <div class="hrms-panel" id="attendance">
+
+                <div class="hrms-panel-header">
+                    <div>
+                        <h3>Attendance Overview</h3>
+                        <p>Weekly employee attendance statistics.</p>
+                    </div>
+
+                    <select id="attendancePeriod">
+                        <option value="week">This Week</option>
+                        <option value="month">This Month</option>
+                    </select>
+                </div>
+
+                <div class="hrms-attendance-summary">
+                    <h2>87.9%</h2>
+                    <span>↑ 5.2% from previous period</span>
+                </div>
+
+                <div class="hrms-chart">
+
+                    <div class="hrms-y-axis">
+                        <span>100%</span>
+                        <span>80%</span>
+                        <span>60%</span>
+                        <span>40%</span>
+                        <span>20%</span>
+                        <span>0%</span>
+                    </div>
+
+                    <div class="hrms-chart-content">
+
+                        <div class="hrms-grid-lines">
+                            <span></span><span></span><span></span>
+                            <span></span><span></span><span></span>
+                        </div>
+
+                        <div class="hrms-chart-bars" id="attendanceBars">
+                            <div class="hrms-bar" style="height:85%"></div>
+                            <div class="hrms-bar" style="height:90%"></div>
+                            <div class="hrms-bar" style="height:78%"></div>
+                            <div class="hrms-bar" style="height:92%"></div>
+                            <div class="hrms-bar" style="height:88%"></div>
+                            <div class="hrms-bar" style="height:75%"></div>
+                            <div class="hrms-bar highlight" style="height:87%"></div>
+                        </div>
+
+                        <div class="hrms-chart-labels">
+                            <span>Mon</span><span>Tue</span><span>Wed</span>
+                            <span>Thu</span><span>Fri</span><span>Sat</span><span>Sun</span>
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- AI INSIGHTS -->
+            <div class="hrms-panel hrms-insights">
+
+                <div class="hrms-panel-header">
+                    <div>
+                        <h3>✦ AI HR Insights</h3>
+                        <p>Smart workforce recommendations.</p>
+                    </div>
+                    <span class="hrms-ai-status">AI ACTIVE</span>
+                </div>
+
+                <div class="hrms-insight-item">
+                    <div class="hrms-insight-icon purple">↗</div>
+                    <div>
+                        <strong>Workforce Growth</strong>
+                        <p>Employee headcount has increased this month.</p>
+                    </div>
+                </div>
+
+                <div class="hrms-insight-item">
+                    <div class="hrms-insight-icon green">✓</div>
+                    <div>
+                        <strong>Attendance Performance</strong>
+                        <p>Overall attendance is showing positive trends.</p>
+                    </div>
+                </div>
+
+                <div class="hrms-insight-item">
+                    <div class="hrms-insight-icon orange">!</div>
+                    <div>
+                        <strong>Pending HR Tasks</strong>
+                        <p>Review pending leave and recruitment requests.</p>
+                    </div>
+                </div>
+
+                <button class="hrms-text-btn" id="viewInsights">View AI Insights →</button>
+
+            </div>
+
+        </section>
+
+
+        <!-- EMPLOYEE TABLE -->
+        <section class="hrms-panel hrms-employee-panel" id="employees">
+
+            <div class="hrms-panel-header">
+                <div>
+                    <h3>Employee Directory</h3>
+                    <p>Manage your employee records.</p>
+                </div>
+
+                <button class="hrms-text-btn" id="viewAllEmployees">View All →</button>
+            </div>
+
+            <div class="hrms-table-wrapper">
+
+                <table class="hrms-table">
+
+                    <thead>
+                        <tr>
+                            <th>EMPLOYEE</th>
+                            <th>DEPARTMENT</th>
+                            <th>DESIGNATION</th>
+                            <th>STATUS</th>
+                            <th>JOINING DATE</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="employeeTable">
+
+                        <tr>
+                            <td>
+                                <div class="hrms-employee">
+                                    <div class="hrms-employee-avatar purple">RK</div>
+                                    <div><strong>Rahul Kumar</strong><small>EMP001</small></div>
+                                </div>
+                            </td>
+                            <td>Engineering</td>
+                            <td>Software Developer</td>
+                            <td><span class="hrms-status active">Active</span></td>
+                            <td>12 Jan 2024</td>
+                        </tr>
+
+                        <tr>
+                            <td>
+                                <div class="hrms-employee">
+                                    <div class="hrms-employee-avatar blue">AS</div>
+                                    <div><strong>Anjali Sharma</strong><small>EMP002</small></div>
+                                </div>
+                            </td>
+                            <td>Human Resources</td>
+                            <td>HR Manager</td>
+                            <td><span class="hrms-status active">Active</span></td>
+                            <td>08 Mar 2023</td>
+                        </tr>
+
+                        <tr>
+                            <td>
+                                <div class="hrms-employee">
+                                    <div class="hrms-employee-avatar orange">AM</div>
+                                    <div><strong>Amit Mehta</strong><small>EMP003</small></div>
+                                </div>
+                            </td>
+                            <td>Finance</td>
+                            <td>Accountant</td>
+                            <td><span class="hrms-status leave">On Leave</span></td>
+                            <td>21 Jun 2023</td>
+                        </tr>
+
+                        <tr>
+                            <td>
+                                <div class="hrms-employee">
+                                    <div class="hrms-employee-avatar green">PS</div>
+                                    <div><strong>Priya Singh</strong><small>EMP004</small></div>
+                                </div>
+                            </td>
+                            <td>Marketing</td>
+                            <td>Marketing Executive</td>
+                            <td><span class="hrms-status active">Active</span></td>
+                            <td>15 Aug 2024</td>
+                        </tr>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+
+        <!-- LEAVES AND PAYROLL -->
+        <section class="hrms-bottom-grid">
+
+            <div class="hrms-panel" id="leaves">
+
+                <div class="hrms-panel-header">
+                    <div>
+                        <h3>Leave Requests</h3>
+                        <p>Recent employee leave applications.</p>
+                    </div>
+
+                    <span class="hrms-pending-count">3 Pending</span>
+                </div>
+
+                <div class="hrms-leave-item">
+                    <div class="hrms-leave-avatar purple">RK</div>
+                    <div class="hrms-leave-details">
+                        <strong>Rahul Kumar</strong>
+                        <p>Casual Leave · 2 Days</p>
+                        <small>12–13 December</small>
+                    </div>
+                    <div class="hrms-leave-actions">
+                        <button class="approve-btn">✓</button>
+                        <button class="reject-btn">×</button>
+                    </div>
+                </div>
+
+                <div class="hrms-leave-item">
+                    <div class="hrms-leave-avatar blue">AS</div>
+                    <div class="hrms-leave-details">
+                        <strong>Anjali Sharma</strong>
+                        <p>Sick Leave · 1 Day</p>
+                        <small>14 December</small>
+                    </div>
+                    <div class="hrms-leave-actions">
+                        <button class="approve-btn">✓</button>
+                        <button class="reject-btn">×</button>
+                    </div>
+                </div>
+
+                <div class="hrms-leave-item">
+                    <div class="hrms-leave-avatar orange">AM</div>
+                    <div class="hrms-leave-details">
+                        <strong>Amit Mehta</strong>
+                        <p>Earned Leave · 3 Days</p>
+                        <small>16–18 December</small>
+                    </div>
+                    <div class="hrms-leave-actions">
+                        <button class="approve-btn">✓</button>
+                        <button class="reject-btn">×</button>
+                    </div>
+                </div>
+
+            </div>
+
+
+            <!-- PAYROLL -->
+            <div class="hrms-panel" id="payroll">
+
+                <div class="hrms-panel-header">
+                    <div>
+                        <h3>Payroll Overview</h3>
+                        <p>Monthly salary summary.</p>
+                    </div>
+                    <span class="hrms-payroll-tag">DECEMBER</span>
+                </div>
+
+                <div class="hrms-payroll-total">
+                    <span>Total Monthly Payroll</span>
+                    <h2>₹32,84,500</h2>
+                    <small>For 248 employees · Demo figures</small>
+                </div>
+
+                <div class="hrms-payroll-row">
+                    <span>Basic Salary</span>
+                    <strong>₹18,50,000</strong>
+                </div>
+
+                <div class="hrms-payroll-row">
+                    <span>Allowances</span>
+                    <strong>₹8,20,000</strong>
+                </div>
+
+                <div class="hrms-payroll-row">
+                    <span>Deductions</span>
+                    <strong>₹3,85,500</strong>
+                </div>
+
+                <button class="hrms-primary-btn hrms-payroll-btn" id="payrollBtn">
+                    View Payroll Details →
+                </button>
+
+            </div>
+
+        </section>
+
+
+        <!-- RECRUITMENT -->
+        <section class="hrms-panel hrms-recruitment" id="recruitment">
+
+            <div class="hrms-panel-header">
+                <div>
+                    <h3>Recruitment Overview</h3>
+                    <p>Track your hiring process.</p>
+                </div>
+                <button class="hrms-text-btn" id="recruitmentBtn">Manage Recruitment →</button>
+            </div>
+
+            <div class="hrms-recruitment-grid">
+
+                <div>
+                    <span>Open Positions</span>
+                    <h2>12</h2>
+                </div>
+
+                <div>
+                    <span>Total Applicants</span>
+                    <h2>186</h2>
+                </div>
+
+                <div>
+                    <span>Interviews Scheduled</span>
+                    <h2>24</h2>
+                </div>
+
+                <div>
+                    <span>Offers Released</span>
+                    <h2>08</h2>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- PERFORMANCE -->
+        <section class="hrms-panel hrms-performance" id="performance">
+
+            <div class="hrms-panel-header">
+                <div>
+                    <h3>Employee Performance</h3>
+                    <p>Workforce performance overview.</p>
+                </div>
+                <button class="hrms-text-btn" id="performanceBtn">View Performance →</button>
+            </div>
+
+            <div class="hrms-performance-grid">
+
+                <div>
+                    <span>Overall Performance</span>
+                    <h2>92.4%</h2>
+                    <div class="hrms-progress"><span style="width:92.4%"></span></div>
+                </div>
+
+                <div>
+                    <span>Goal Completion</span>
+                    <h2>86.7%</h2>
+                    <div class="hrms-progress"><span style="width:86.7%"></span></div>
+                </div>
+
+                <div>
+                    <span>Employee Satisfaction</span>
+                    <h2>94.8%</h2>
+                    <div class="hrms-progress"><span style="width:94.8%"></span></div>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <footer class="hrms-footer">
+            © 2026 ZYNX HRMS. All Rights Reserved.
+            <span>Intelligent Workforce. Smarter Business.</span>
+        </footer>
+
+    </main>
+
+</div>
+
+
+<!-- ADD EMPLOYEE MODAL -->
+<div class="hrms-modal" id="employeeModal">
+
+    <div class="hrms-modal-box">
+
+        <button class="hrms-close" id="closeEmployeeModal">×</button>
+
+        <h2>Add New Employee</h2>
+        <p>Enter employee information below.</p>
+
+        <form id="employeeForm">
+
+            <label>Employee Name</label>
+            <input type="text" id="employeeName" placeholder="Full name" required>
+
+            <label>Email Address</label>
+            <input type="email" id="employeeEmail" placeholder="Email address" required>
+
+            <label>Department</label>
+            <select id="employeeDepartment" required>
+                <option value="">Select Department</option>
+                <option>Engineering</option>
+                <option>Human Resources</option>
+                <option>Finance</option>
+                <option>Marketing</option>
+                <option>Sales</option>
+                <option>Operations</option>
+            </select>
+
+            <label>Designation</label>
+            <input type="text" id="employeeDesignation" placeholder="Job designation" required>
+
+            <label>Joining Date</label>
+            <input type="date" id="joiningDate" required>
+
+            <button type="submit" class="hrms-primary-btn">Save Employee</button>
+
+        </form>
+
+    </div>
+
+</div>
+
+
+<script src="hrms.js"></script>
+
+</body>
+</html>
