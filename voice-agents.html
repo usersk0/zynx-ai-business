@@ -1,0 +1,1097 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>ZYNX | AI Voice Agents</title>
+
+    <link rel="stylesheet" href="voice-agents.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+
+<body>
+
+<div class="voice-layout">
+
+    <!-- SIDEBAR -->
+
+    <aside class="voice-sidebar">
+
+        <div class="voice-logo">
+            <div class="voice-logo-icon">Z</div>
+            <span>ZYNX<span class="logo-dot">.</span></span>
+        </div>
+
+        <div class="sidebar-label">WORKSPACE</div>
+
+        <nav class="voice-navigation">
+
+            <a href="index.html">
+                <i data-lucide="home"></i>
+                <span>Home</span>
+            </a>
+
+            <a href="crm.html">
+                <i data-lucide="users"></i>
+                <span>CRM</span>
+            </a>
+
+            <a href="hrms.html">
+                <i data-lucide="briefcase-business"></i>
+                <span>HRMS</span>
+            </a>
+
+            <a href="erp.html">
+                <i data-lucide="layers"></i>
+                <span>ERP</span>
+            </a>
+
+            <a href="voice-agents.html" class="active">
+                <i data-lucide="audio-lines"></i>
+                <span>AI Voice Agents</span>
+                <span class="nav-badge">AI</span>
+            </a>
+
+            <a href="tally.html">
+                <i data-lucide="calculator"></i>
+                <span>Tally Integration</span>
+            </a>
+
+        </nav>
+
+
+        <div class="sidebar-label">VOICE PLATFORM</div>
+
+        <nav class="voice-navigation">
+
+            <a href="#agents">
+                <i data-lucide="bot"></i>
+                <span>My Agents</span>
+            </a>
+
+            <a href="#liveCalls">
+                <i data-lucide="phone-call"></i>
+                <span>Live Calls</span>
+            </a>
+
+            <a href="#callHistory">
+                <i data-lucide="history"></i>
+                <span>Call History</span>
+            </a>
+
+            <a href="#analytics">
+                <i data-lucide="chart-no-axes-combined"></i>
+                <span>Analytics</span>
+            </a>
+
+            <a href="#integrations">
+                <i data-lucide="plug"></i>
+                <span>Integrations</span>
+            </a>
+
+        </nav>
+
+
+        <div class="sidebar-bottom">
+
+            <div class="sidebar-profile">
+
+                <div class="profile-avatar">S</div>
+
+                <div>
+                    <h4>Saber Shaikh</h4>
+                    <p>Administrator</p>
+                </div>
+
+                <i data-lucide="more-vertical"></i>
+
+            </div>
+
+        </div>
+
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+
+    <main class="voice-main">
+
+
+        <!-- TOPBAR -->
+
+        <header class="voice-topbar">
+
+            <div class="topbar-left">
+
+                <button class="icon-button" id="menuToggle">
+                    <i data-lucide="menu"></i>
+                </button>
+
+                <div class="breadcrumb">
+                    <span>Workspace</span>
+                    <i data-lucide="chevron-right"></i>
+                    <strong>AI Voice Agents</strong>
+                </div>
+
+            </div>
+
+
+            <div class="topbar-right">
+
+                <div class="search-box">
+                    <i data-lucide="search"></i>
+                    <input type="text" placeholder="Search agents...">
+                </div>
+
+                <button class="icon-button" id="notificationBtn">
+                    <i data-lucide="bell"></i>
+                    <span class="notification-dot"></span>
+                </button>
+
+                <button class="icon-button" id="settingsBtn">
+                    <i data-lucide="settings"></i>
+                </button>
+
+                <div class="topbar-avatar">S</div>
+
+            </div>
+
+        </header>
+
+
+        <!-- PAGE CONTENT -->
+
+        <div class="voice-content">
+
+
+            <!-- PAGE HEADING -->
+
+            <section class="page-heading">
+
+                <div>
+
+                    <div class="eyebrow">
+                        <span class="status-dot"></span>
+                        INTELLIGENT VOICE AUTOMATION
+                    </div>
+
+                    <h1>AI Voice <span>Agents</span></h1>
+
+                    <p>
+                        Build intelligent voice assistants that communicate
+                        with your customers 24/7.
+                    </p>
+
+                </div>
+
+
+                <div class="heading-actions">
+
+                    <button class="secondary-btn" id="documentationBtn">
+                        <i data-lucide="book-open"></i>
+                        Documentation
+                    </button>
+
+                    <button class="primary-btn" id="createAgentBtn">
+                        <i data-lucide="plus"></i>
+                        Create AI Agent
+                    </button>
+
+                </div>
+
+            </section>
+
+
+
+            <!-- STATS -->
+
+            <section class="stats-grid">
+
+
+                <div class="stat-card">
+
+                    <div class="stat-top">
+
+                        <div class="stat-icon purple">
+                            <i data-lucide="bot"></i>
+                        </div>
+
+                        <span class="trend positive">+12.5%</span>
+
+                    </div>
+
+                    <p>Total AI Agents</p>
+
+                    <h2 id="totalAgents">24</h2>
+
+                    <small>Across all departments</small>
+
+                </div>
+
+
+
+                <div class="stat-card">
+
+                    <div class="stat-top">
+
+                        <div class="stat-icon blue">
+                            <i data-lucide="phone"></i>
+                        </div>
+
+                        <span class="trend positive">+18.2%</span>
+
+                    </div>
+
+                    <p>Total Calls</p>
+
+                    <h2>18,452</h2>
+
+                    <small>Calls handled this month</small>
+
+                </div>
+
+
+
+                <div class="stat-card">
+
+                    <div class="stat-top">
+
+                        <div class="stat-icon green">
+                            <i data-lucide="check-circle"></i>
+                        </div>
+
+                        <span class="trend positive">+4.8%</span>
+
+                    </div>
+
+                    <p>Success Rate</p>
+
+                    <h2>96.8%</h2>
+
+                    <small>Successful conversations</small>
+
+                </div>
+
+
+
+                <div class="stat-card">
+
+                    <div class="stat-top">
+
+                        <div class="stat-icon orange">
+                            <i data-lucide="clock"></i>
+                        </div>
+
+                        <span class="trend positive">+8.4%</span>
+
+                    </div>
+
+                    <p>Call Minutes</p>
+
+                    <h2>42.5K</h2>
+
+                    <small>Total conversation time</small>
+
+                </div>
+
+
+            </section>
+
+
+
+            <!-- AI AGENTS -->
+
+            <section class="agents-section" id="agents">
+
+                <div class="section-heading">
+
+                    <div>
+                        <h2>Your AI Agents</h2>
+                        <p>Manage and monitor your intelligent voice assistants.</p>
+                    </div>
+
+                    <div class="agent-filters">
+
+                        <select id="agentFilter">
+                            <option value="all">All Agents</option>
+                            <option value="active">Active</option>
+                            <option value="inactive">Inactive</option>
+                        </select>
+
+                    </div>
+
+                </div>
+
+
+
+                <div class="agents-grid" id="agentsGrid">
+
+
+                    <!-- AGENT 1 -->
+
+                    <div class="agent-card" data-status="active">
+
+                        <div class="agent-card-top">
+
+                            <div class="agent-avatar purple">
+                                <i data-lucide="headset"></i>
+                            </div>
+
+                            <span class="agent-status active-status">
+                                <span></span>
+                                Active
+                            </span>
+
+                        </div>
+
+                        <h3>Customer Support AI</h3>
+
+                        <p class="agent-description">
+                            Handles customer queries, support requests
+                            and frequently asked questions.
+                        </p>
+
+                        <div class="agent-details">
+
+                            <div>
+                                <span>Calls Today</span>
+                                <strong>248</strong>
+                            </div>
+
+                            <div>
+                                <span>Success Rate</span>
+                                <strong>98.5%</strong>
+                            </div>
+
+                        </div>
+
+                        <div class="agent-footer">
+
+                            <span class="agent-type">Customer Service</span>
+
+                            <button class="agent-action" data-agent="Customer Support AI">
+                                <i data-lucide="arrow-up-right"></i>
+                            </button>
+
+                        </div>
+
+                    </div>
+
+
+
+                    <!-- AGENT 2 -->
+
+                    <div class="agent-card" data-status="active">
+
+                        <div class="agent-card-top">
+
+                            <div class="agent-avatar blue">
+                                <i data-lucide="shopping-bag"></i>
+                            </div>
+
+                            <span class="agent-status active-status">
+                                <span></span>
+                                Active
+                            </span>
+
+                        </div>
+
+                        <h3>Sales Assistant AI</h3>
+
+                        <p class="agent-description">
+                            Makes sales calls, follows up with leads
+                            and assists customers.
+                        </p>
+
+                        <div class="agent-details">
+
+                            <div>
+                                <span>Calls Today</span>
+                                <strong>186</strong>
+                            </div>
+
+                            <div>
+                                <span>Success Rate</span>
+                                <strong>94.2%</strong>
+                            </div>
+
+                        </div>
+
+                        <div class="agent-footer">
+
+                            <span class="agent-type">Sales</span>
+
+                            <button class="agent-action" data-agent="Sales Assistant AI">
+                                <i data-lucide="arrow-up-right"></i>
+                            </button>
+
+                        </div>
+
+                    </div>
+
+
+
+                    <!-- AGENT 3 -->
+
+                    <div class="agent-card" data-status="active">
+
+                        <div class="agent-card-top">
+
+                            <div class="agent-avatar green">
+                                <i data-lucide="calendar-check"></i>
+                            </div>
+
+                            <span class="agent-status active-status">
+                                <span></span>
+                                Active
+                            </span>
+
+                        </div>
+
+                        <h3>Appointment AI</h3>
+
+                        <p class="agent-description">
+                            Automatically schedules appointments
+                            and sends reminders.
+                        </p>
+
+                        <div class="agent-details">
+
+                            <div>
+                                <span>Calls Today</span>
+                                <strong>124</strong>
+                            </div>
+
+                            <div>
+                                <span>Success Rate</span>
+                                <strong>97.1%</strong>
+                            </div>
+
+                        </div>
+
+                        <div class="agent-footer">
+
+                            <span class="agent-type">Scheduling</span>
+
+                            <button class="agent-action" data-agent="Appointment AI">
+                                <i data-lucide="arrow-up-right"></i>
+                            </button>
+
+                        </div>
+
+                    </div>
+
+
+
+                    <!-- AGENT 4 -->
+
+                    <div class="agent-card" data-status="inactive">
+
+                        <div class="agent-card-top">
+
+                            <div class="agent-avatar orange">
+                                <i data-lucide="user-round-check"></i>
+                            </div>
+
+                            <span class="agent-status inactive-status">
+                                <span></span>
+                                Inactive
+                            </span>
+
+                        </div>
+
+                        <h3>HR Recruitment AI</h3>
+
+                        <p class="agent-description">
+                            Contacts candidates, conducts initial
+                            screening and schedules interviews.
+                        </p>
+
+                        <div class="agent-details">
+
+                            <div>
+                                <span>Calls Today</span>
+                                <strong>0</strong>
+                            </div>
+
+                            <div>
+                                <span>Success Rate</span>
+                                <strong>--</strong>
+                            </div>
+
+                        </div>
+
+                        <div class="agent-footer">
+
+                            <span class="agent-type">Human Resources</span>
+
+                            <button class="agent-action" data-agent="HR Recruitment AI">
+                                <i data-lucide="arrow-up-right"></i>
+                            </button>
+
+                        </div>
+
+                    </div>
+
+
+                </div>
+
+            </section>
+
+
+
+            <!-- LIVE CALLS AND AI OVERVIEW -->
+
+            <section class="two-column-grid">
+
+
+                <!-- LIVE CALLS -->
+
+                <div class="panel" id="liveCalls">
+
+                    <div class="panel-header">
+
+                        <div>
+                            <h3>Live Calls</h3>
+                            <p>Currently active voice conversations.</p>
+                        </div>
+
+                        <span class="live-indicator">
+                            <span></span>
+                            LIVE
+                        </span>
+
+                    </div>
+
+
+                    <div class="live-call-list">
+
+
+                        <div class="live-call">
+
+                            <div class="call-avatar purple">RK</div>
+
+                            <div class="call-info">
+                                <h4>Rahul Kumar</h4>
+                                <p>Customer Support AI</p>
+                            </div>
+
+                            <div class="call-time">
+                                <strong>02:45</strong>
+                                <span>Ongoing</span>
+                            </div>
+
+                        </div>
+
+
+
+                        <div class="live-call">
+
+                            <div class="call-avatar blue">AS</div>
+
+                            <div class="call-info">
+                                <h4>Ajay Sharma</h4>
+                                <p>Sales Assistant AI</p>
+                            </div>
+
+                            <div class="call-time">
+                                <strong>01:32</strong>
+                                <span>Ongoing</span>
+                            </div>
+
+                        </div>
+
+
+
+                        <div class="live-call">
+
+                            <div class="call-avatar green">PM</div>
+
+                            <div class="call-info">
+                                <h4>Priya Mehta</h4>
+                                <p>Appointment AI</p>
+                            </div>
+
+                            <div class="call-time">
+                                <strong>04:18</strong>
+                                <span>Ongoing</span>
+                            </div>
+
+                        </div>
+
+
+                    </div>
+
+
+                    <button class="full-width-btn" id="viewLiveCalls">
+                        View All Live Calls
+                        <i data-lucide="arrow-right"></i>
+                    </button>
+
+                </div>
+
+
+
+                <!-- AI PERFORMANCE -->
+
+                <div class="panel">
+
+                    <div class="panel-header">
+
+                        <div>
+                            <h3>AI Performance</h3>
+                            <p>Overall voice agent performance.</p>
+                        </div>
+
+                        <i data-lucide="activity" class="heading-icon"></i>
+
+                    </div>
+
+
+                    <div class="performance-score">
+
+                        <div class="score-circle">
+
+                            <div>
+                                <h2>96%</h2>
+                                <span>Excellent</span>
+                            </div>
+
+                        </div>
+
+                        <div class="performance-info">
+                            <h3>Excellent Performance</h3>
+                            <p>Your AI agents are performing above the expected benchmark.</p>
+                        </div>
+
+                    </div>
+
+
+                    <div class="performance-metric">
+
+                        <div class="metric-heading">
+                            <span>Call Completion</span>
+                            <strong>96%</strong>
+                        </div>
+
+                        <div class="progress-track">
+                            <div style="width:96%"></div>
+                        </div>
+
+                    </div>
+
+
+                    <div class="performance-metric">
+
+                        <div class="metric-heading">
+                            <span>Customer Satisfaction</span>
+                            <strong>91%</strong>
+                        </div>
+
+                        <div class="progress-track">
+                            <div style="width:91%"></div>
+                        </div>
+
+                    </div>
+
+
+                    <div class="performance-metric">
+
+                        <div class="metric-heading">
+                            <span>Response Accuracy</span>
+                            <strong>98%</strong>
+                        </div>
+
+                        <div class="progress-track">
+                            <div style="width:98%"></div>
+                        </div>
+
+                    </div>
+
+
+                </div>
+
+            </section>
+
+
+
+            <!-- CALL HISTORY -->
+
+            <section class="panel history-panel" id="callHistory">
+
+                <div class="panel-header">
+
+                    <div>
+                        <h3>Recent Call History</h3>
+                        <p>Review recent AI voice conversations.</p>
+                    </div>
+
+                    <button class="secondary-btn" id="exportCalls">
+                        <i data-lucide="download"></i>
+                        Export Calls
+                    </button>
+
+                </div>
+
+
+                <div class="table-responsive">
+
+                    <table>
+
+                        <thead>
+
+                            <tr>
+                                <th>CUSTOMER</th>
+                                <th>AI AGENT</th>
+                                <th>PHONE NUMBER</th>
+                                <th>DURATION</th>
+                                <th>DATE</th>
+                                <th>STATUS</th>
+                            </tr>
+
+                        </thead>
+
+
+                        <tbody id="callHistoryTable">
+
+                            <tr>
+                                <td><strong>Rahul Kumar</strong></td>
+                                <td>Customer Support AI</td>
+                                <td>+91 98XXXXXX21</td>
+                                <td>04:32</td>
+                                <td>11 Dec 2026</td>
+                                <td><span class="call-badge completed">Completed</span></td>
+                            </tr>
+
+                            <tr>
+                                <td><strong>Ajay Sharma</strong></td>
+                                <td>Sales Assistant AI</td>
+                                <td>+91 97XXXXXX42</td>
+                                <td>03:18</td>
+                                <td>11 Dec 2026</td>
+                                <td><span class="call-badge completed">Completed</span></td>
+                            </tr>
+
+                            <tr>
+                                <td><strong>Priya Mehta</strong></td>
+                                <td>Appointment AI</td>
+                                <td>+91 99XXXXXX31</td>
+                                <td>01:45</td>
+                                <td>10 Dec 2026</td>
+                                <td><span class="call-badge missed">Missed</span></td>
+                            </tr>
+
+                            <tr>
+                                <td><strong>Amit Verma</strong></td>
+                                <td>Customer Support AI</td>
+                                <td>+91 96XXXXXX54</td>
+                                <td>06:12</td>
+                                <td>10 Dec 2026</td>
+                                <td><span class="call-badge completed">Completed</span></td>
+                            </tr>
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </section>
+
+
+
+            <!-- VOICE CONFIGURATION -->
+
+            <section class="panel voice-settings-panel">
+
+                <div class="panel-header">
+
+                    <div>
+                        <h3>Voice Configuration</h3>
+                        <p>Configure how your AI agents communicate.</p>
+                    </div>
+
+                    <i data-lucide="sliders-horizontal" class="heading-icon"></i>
+
+                </div>
+
+
+                <div class="voice-settings-grid">
+
+                    <div class="setting-box">
+
+                        <label for="voiceLanguage">Language</label>
+
+                        <select id="voiceLanguage">
+                            <option>English (India)</option>
+                            <option>Hindi</option>
+                            <option>Marathi</option>
+                            <option>English (US)</option>
+                            <option>Gujarati</option>
+                            <option>Tamil</option>
+                            <option>Telugu</option>
+                        </select>
+
+                    </div>
+
+
+                    <div class="setting-box">
+
+                        <label for="voiceType">Voice Type</label>
+
+                        <select id="voiceType">
+                            <option>Female Voice</option>
+                            <option>Male Voice</option>
+                            <option>Natural Voice</option>
+                        </select>
+
+                    </div>
+
+
+                    <div class="setting-box">
+
+                        <label for="speakingStyle">Speaking Style</label>
+
+                        <select id="speakingStyle">
+                            <option>Professional</option>
+                            <option>Friendly</option>
+                            <option>Formal</option>
+                            <option>Casual</option>
+                        </select>
+
+                    </div>
+
+
+                    <div class="setting-box">
+
+                        <label for="responseSpeed">Response Speed</label>
+
+                        <select id="responseSpeed">
+                            <option>Normal</option>
+                            <option>Slow</option>
+                            <option>Fast</option>
+                        </select>
+
+                    </div>
+
+                </div>
+
+
+                <button class="primary-btn save-voice-btn" id="saveVoiceSettings">
+                    <i data-lucide="save"></i>
+                    Save Voice Settings
+                </button>
+
+            </section>
+
+
+
+            <!-- INTEGRATIONS -->
+
+            <section class="panel integrations-panel" id="integrations">
+
+                <div class="panel-header">
+
+                    <div>
+                        <h3>Connected Integrations</h3>
+                        <p>Connect your AI agents with the ZYNX ecosystem.</p>
+                    </div>
+
+                </div>
+
+
+                <div class="integration-grid">
+
+                    <div class="integration-card">
+
+                        <div class="integration-icon purple">
+                            <i data-lucide="users"></i>
+                        </div>
+
+                        <div>
+                            <h4>ZYNX CRM</h4>
+                            <p>Customer information and leads</p>
+                        </div>
+
+                        <span class="integration-status">Connected</span>
+
+                    </div>
+
+
+                    <div class="integration-card">
+
+                        <div class="integration-icon blue">
+                            <i data-lucide="briefcase-business"></i>
+                        </div>
+
+                        <div>
+                            <h4>ZYNX HRMS</h4>
+                            <p>Employee and recruitment data</p>
+                        </div>
+
+                        <span class="integration-status">Connected</span>
+
+                    </div>
+
+
+                    <div class="integration-card">
+
+                        <div class="integration-icon green">
+                            <i data-lucide="layers"></i>
+                        </div>
+
+                        <div>
+                            <h4>ZYNX ERP</h4>
+                            <p>Orders and business operations</p>
+                        </div>
+
+                        <span class="integration-status">Connected</span>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+
+            <!-- FOOTER -->
+
+            <footer class="voice-footer">
+
+                <p>© 2026 ZYNX Technologies. All rights reserved.</p>
+
+                <p>Intelligent AI Voice Automation Platform</p>
+
+            </footer>
+
+
+        </div>
+
+    </main>
+
+</div>
+
+
+<!-- CREATE AGENT MODAL -->
+
+<div class="modal-overlay" id="agentModal">
+
+    <div class="agent-modal">
+
+        <div class="modal-header">
+
+            <div>
+                <h2>Create AI Voice Agent</h2>
+                <p>Configure your new intelligent assistant.</p>
+            </div>
+
+            <button class="close-modal" id="closeAgentModal">
+                <i data-lucide="x"></i>
+            </button>
+
+        </div>
+
+
+        <form id="agentForm">
+
+            <div class="form-group">
+
+                <label for="agentName">Agent Name</label>
+
+                <input
+                    type="text"
+                    id="agentName"
+                    placeholder="Example: Customer Support AI"
+                    required
+                >
+
+            </div>
+
+
+            <div class="form-group">
+
+                <label for="agentPurpose">Agent Purpose</label>
+
+                <select id="agentPurpose" required>
+
+                    <option value="">Select Purpose</option>
+                    <option>Customer Support</option>
+                    <option>Sales</option>
+                    <option>Appointment Booking</option>
+                    <option>HR Recruitment</option>
+                    <option>Lead Generation</option>
+                    <option>Payment Reminder</option>
+                    <option>Other</option>
+
+                </select>
+
+            </div>
+
+
+            <div class="form-group">
+
+                <label for="agentDescription">Agent Instructions</label>
+
+                <textarea
+                    id="agentDescription"
+                    rows="4"
+                    placeholder="Describe what your AI agent should do..."
+                ></textarea>
+
+            </div>
+
+
+            <div class="form-group">
+
+                <label for="agentLanguage">Agent Language</label>
+
+                <select id="agentLanguage">
+
+                    <option>English</option>
+                    <option>Hindi</option>
+                    <option>Marathi</option>
+                    <option>English + Hindi</option>
+                    <option>Hindi + Marathi</option>
+
+                </select>
+
+            </div>
+
+
+            <div class="modal-actions">
+
+                <button type="button" class="secondary-btn" id="cancelAgent">
+                    Cancel
+                </button>
+
+                <button type="submit" class="primary-btn">
+                    <i data-lucide="plus"></i>
+                    Create Agent
+                </button>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+
+<script src="voice-agents.js"></script>
+
+<script>
+    lucide.createIcons();
+</script>
+
+</body>
+</html>
