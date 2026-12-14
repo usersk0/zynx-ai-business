@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Contact Us | ZYNX</title>
+
+    <link rel="stylesheet" href="contact.css">
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+
+    <header class="navbar">
+
+        <div class="logo">
+            ZYNX<span>.</span>
+        </div>
+
+        <button class="menu-toggle" id="menuToggle">☰</button>
+
+        <nav id="navLinks">
+
+            <a href="index.html">Home</a>
+            <a href="crm.html">CRM</a>
+            <a href="hrms.html">HRMS</a>
+            <a href="erp.html">ERP</a>
+            <a href="voice-agents.html">AI Voice Agents</a>
+            <a href="tally.html">Tally</a>
+            <a href="industries.html">Industries</a>
+            <a href="pricing.html">Pricing</a>
+            <a href="about.html">About Us</a>
+            <a href="contact.html" class="active">Contact</a>
+
+        </nav>
+
+        <a href="#contact-form" class="nav-btn">Get In Touch</a>
+
+    </header>
+
+
+    <!-- HERO SECTION -->
+
+    <section class="contact-hero">
+
+        <span class="section-tag">CONTACT ZYNX</span>
+
+        <h1>
+            Let's Start a
+            <span>Conversation</span>
+        </h1>
+
+        <p>
+            Have a question, business idea or project in mind?
+            We would love to hear from you.
+        </p>
+
+        <a href="#contact-form" class="primary-btn">
+            Contact Our Team →
+        </a>
+
+    </section>
+
+
+    <!-- CONTACT INFORMATION -->
+
+    <section class="contact-info">
+
+        <div class="info-card">
+
+            <div class="info-icon">✉</div>
+
+            <h3>Email Us</h3>
+
+            <p>Send us your enquiry anytime.</p>
+
+            <a href="mailto:hello@zynx.com">
+                hello@zynx.com
+            </a>
+
+        </div>
+
+
+        <div class="info-card">
+
+            <div class="info-icon">☎</div>
+
+            <h3>Call Us</h3>
+
+            <p>Talk to our business team.</p>
+
+            <span>Contact details to be updated</span>
+
+        </div>
+
+
+        <div class="info-card">
+
+            <div class="info-icon">⌖</div>
+
+            <h3>Our Location</h3>
+
+            <p>Connect with our team.</p>
+
+            <span>Location details to be updated</span>
+
+        </div>
+
+    </section>
+
+
+    <!-- CONTACT FORM -->
+
+    <section class="contact-section" id="contact-form">
+
+        <div class="contact-left">
+
+            <span class="section-tag">GET IN TOUCH</span>
+
+            <h2>
+                Tell Us About
+                <span>Your Project</span>
+            </h2>
+
+            <p>
+                Fill out the form and share your requirements.
+                Our team can follow up to discuss your business needs.
+            </p>
+
+            <div class="contact-benefits">
+
+                <div>
+                    <span>✓</span>
+                    Business enquiries
+                </div>
+
+                <div>
+                    <span>✓</span>
+                    Product information
+                </div>
+
+                <div>
+                    <span>✓</span>
+                    Partnership opportunities
+                </div>
+
+                <div>
+                    <span>✓</span>
+                    Technical discussions
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <div class="contact-form-box">
+
+            <form id="contactForm">
+
+                <div class="form-row">
+
+                    <div class="form-group">
+
+                        <label for="fullName">Full Name *</label>
+
+                        <input
+                            type="text"
+                            id="fullName"
+                            name="fullName"
+                            placeholder="Enter your name"
+                            required
+                        >
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label for="email">Email Address *</label>
+
+                        <input
+                            type="email"
+                            id="email"
+                            name="email"
+                            placeholder="Enter your email"
+                            required
+                        >
+
+                    </div>
+
+                </div>
+
+
+                <div class="form-row">
+
+                    <div class="form-group">
+
+                        <label for="phone">Phone Number *</label>
+
+                        <input
+                            type="tel"
+                            id="phone"
+                            name="phone"
+                            placeholder="Enter phone number"
+                            required
+                        >
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label for="service">Interested In *</label>
+
+                        <select id="service" name="service" required>
+
+                            <option value="">Select a service</option>
+
+                            <option value="CRM">CRM</option>
+
+                            <option value="HRMS">HRMS</option>
+
+                            <option value="ERP">ERP</option>
+
+                            <option value="AI Voice Agents">
+                                AI Voice Agents
+                            </option>
+
+                            <option value="Tally Integration">
+                                Tally Integration
+                            </option>
+
+                            <option value="Other">Other</option>
+
+                        </select>
+
+                    </div>
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label for="message">Your Message *</label>
+
+                    <textarea
+                        id="message"
+                        name="message"
+                        rows="5"
+                        placeholder="Tell us about your requirements..."
+                        required
+                    ></textarea>
+
+                </div>
+
+
+                <button type="submit" class="submit-btn">
+                    Send Message →
+                </button>
+
+                <p id="formMessage" class="form-message"></p>
+
+            </form>
+
+        </div>
+
+    </section>
+
+
+    <!-- FAQ SECTION -->
+
+    <section class="faq-section">
+
+        <div class="section-heading">
+
+            <span class="section-tag">HELP CENTER</span>
+
+            <h2>
+                Frequently Asked
+                <span>Questions</span>
+            </h2>
+
+            <p>
+                Find answers to some common questions about ZYNX.
+            </p>
+
+        </div>
+
+
+        <div class="faq-container">
+
+            <div class="faq-item">
+
+                <button class="faq-question">
+
+                    What is ZYNX?
+
+                    <span>+</span>
+
+                </button>
+
+                <div class="faq-answer">
+
+                    <p>
+                        ZYNX is presented as an all-in-one business
+                        technology platform covering CRM, HRMS, ERP,
+                        AI voice agents and accounting integration.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="faq-item">
+
+                <button class="faq-question">
+
+                    Which businesses can use ZYNX?
+
+                    <span>+</span>
+
+                </button>
+
+                <div class="faq-answer">
+
+                    <p>
+                        ZYNX is designed around solutions for
+                        businesses across different industries,
+                        including retail, manufacturing, education
+                        and healthcare.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="faq-item">
+
+                <button class="faq-question">
+
+                    Can I request a product demonstration?
+
+                    <span>+</span>
+
+                </button>
+
+                <div class="faq-answer">
+
+                    <p>
+                        You can use the contact form to express
+                        your interest in a product demonstration.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="faq-item">
+
+                <button class="faq-question">
+
+                    How can I discuss a business partnership?
+
+                    <span>+</span>
+
+                </button>
+
+                <div class="faq-answer">
+
+                    <p>
+                        Select Other in the enquiry form and
+                        describe your partnership proposal.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- FINAL CTA -->
+
+    <section class="contact-cta">
+
+        <h2>
+            Let's Build Something
+            <span>Amazing Together.</span>
+        </h2>
+
+        <p>
+            Your next business transformation starts with a conversation.
+        </p>
+
+        <a href="#contact-form" class="primary-btn">
+            Get Started →
+        </a>
+
+    </section>
+
+
+    <!-- FOOTER -->
+
+    <footer class="footer">
+
+        <div class="footer-content">
+
+            <div class="footer-brand">
+
+                <h2>ZYNX<span>.</span></h2>
+
+                <p>
+                    One connected platform for smarter
+                    business management.
+                </p>
+
+            </div>
+
+
+            <div class="footer-links">
+
+                <h3>Company</h3>
+
+                <a href="about.html">About Us</a>
+                <a href="contact.html">Contact</a>
+                <a href="pricing.html">Pricing</a>
+
+            </div>
+
+
+            <div class="footer-links">
+
+                <h3>Products</h3>
+
+                <a href="crm.html">CRM</a>
+                <a href="hrms.html">HRMS</a>
+                <a href="erp.html">ERP</a>
+                <a href="tally.html">Tally Integration</a>
+
+            </div>
+
+
+            <div class="footer-links">
+
+                <h3>Explore</h3>
+
+                <a href="voice-agents.html">AI Voice Agents</a>
+                <a href="industries.html">Industries</a>
+                <a href="index.html">Home</a>
+
+            </div>
+
+        </div>
+
+
+        <div class="footer-bottom">
+
+            <p>
+                © <span id="currentYear"></span> ZYNX.
+                All rights reserved.
+            </p>
+
+            <p>Designed for smarter business.</p>
+
+        </div>
+
+    </footer>
+
+
+    <script src="contact.js"></script>
+
+</body>
+</html>
