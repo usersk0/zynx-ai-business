@@ -1,0 +1,721 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ZYNX | ERP Management</title>
+    <link rel="stylesheet" href="erp.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+
+<body>
+
+<div class="erp-layout">
+
+    <!-- SIDEBAR -->
+    <aside class="erp-sidebar">
+
+        <div class="erp-logo">
+            <div class="logo-icon">Z</div>
+            <span>ZYNX<span class="logo-dot">.</span></span>
+        </div>
+
+        <div class="sidebar-label">WORKSPACE</div>
+
+        <nav class="erp-navigation">
+
+            <a href="index.html">
+                <i data-lucide="home"></i>
+                <span>Home</span>
+            </a>
+
+            <a href="crm.html">
+                <i data-lucide="users"></i>
+                <span>CRM</span>
+            </a>
+
+            <a href="hrms.html">
+                <i data-lucide="briefcase-business"></i>
+                <span>HRMS</span>
+            </a>
+
+            <a href="erp.html" class="active">
+                <i data-lucide="layers"></i>
+                <span>ERP</span>
+                <span class="nav-badge">NEW</span>
+            </a>
+
+            <a href="voice-agents.html">
+                <i data-lucide="audio-lines"></i>
+                <span>AI Voice Agents</span>
+            </a>
+
+            <a href="tally.html">
+                <i data-lucide="calculator"></i>
+                <span>Tally Integration</span>
+            </a>
+
+        </nav>
+
+        <div class="sidebar-label">ERP MANAGEMENT</div>
+
+        <nav class="erp-navigation">
+
+            <a href="#inventory">
+                <i data-lucide="package"></i>
+                <span>Inventory</span>
+            </a>
+
+            <a href="#purchases">
+                <i data-lucide="shopping-cart"></i>
+                <span>Purchases</span>
+            </a>
+
+            <a href="#sales">
+                <i data-lucide="chart-no-axes-combined"></i>
+                <span>Sales</span>
+            </a>
+
+            <a href="#finance">
+                <i data-lucide="wallet"></i>
+                <span>Finance</span>
+            </a>
+
+            <a href="#warehouse">
+                <i data-lucide="warehouse"></i>
+                <span>Warehouse</span>
+            </a>
+
+            <a href="#reports">
+                <i data-lucide="file-chart-column"></i>
+                <span>Reports</span>
+            </a>
+
+        </nav>
+
+        <div class="sidebar-bottom">
+            <div class="sidebar-profile">
+                <div class="profile-avatar">S</div>
+                <div>
+                    <h4>Saber Shaikh</h4>
+                    <p>Administrator</p>
+                </div>
+                <i data-lucide="more-vertical"></i>
+            </div>
+        </div>
+
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+    <main class="erp-main">
+
+        <!-- TOPBAR -->
+        <header class="erp-topbar">
+
+            <div class="topbar-left">
+                <button class="icon-button" id="menuToggle">
+                    <i data-lucide="menu"></i>
+                </button>
+
+                <div class="breadcrumb">
+                    <span>Workspace</span>
+                    <i data-lucide="chevron-right"></i>
+                    <strong>ERP Dashboard</strong>
+                </div>
+            </div>
+
+            <div class="topbar-right">
+
+                <div class="search-box">
+                    <i data-lucide="search"></i>
+                    <input type="text" placeholder="Search anything...">
+                    <span>⌘ K</span>
+                </div>
+
+                <button class="icon-button" id="notificationBtn">
+                    <i data-lucide="bell"></i>
+                    <span class="notification-dot"></span>
+                </button>
+
+                <button class="icon-button" id="settingsBtn">
+                    <i data-lucide="settings"></i>
+                </button>
+
+                <div class="topbar-avatar">S</div>
+
+            </div>
+
+        </header>
+
+
+        <!-- PAGE CONTENT -->
+        <div class="erp-content">
+
+            <!-- PAGE TITLE -->
+            <section class="page-heading">
+
+                <div>
+                    <div class="eyebrow">
+                        <span class="status-dot"></span>
+                        BUSINESS MANAGEMENT SYSTEM
+                    </div>
+
+                    <h1>ERP <span>Dashboard</span></h1>
+
+                    <p>Manage your entire business from one intelligent workspace.</p>
+                </div>
+
+                <div class="heading-actions">
+                    <button class="secondary-btn" id="exportReport">
+                        <i data-lucide="download"></i>
+                        Export Report
+                    </button>
+
+                    <button class="primary-btn" id="createOrder">
+                        <i data-lucide="plus"></i>
+                        Create Order
+                    </button>
+                </div>
+
+            </section>
+
+
+            <!-- BUSINESS OVERVIEW -->
+            <section class="overview-section">
+
+                <div class="section-heading">
+                    <div>
+                        <h2>Business Overview</h2>
+                        <p>Your business performance at a glance.</p>
+                    </div>
+
+                    <select id="dateFilter">
+                        <option value="today">Today</option>
+                        <option value="week">This Week</option>
+                        <option value="month" selected>This Month</option>
+                        <option value="year">This Year</option>
+                    </select>
+                </div>
+
+
+                <div class="stats-grid">
+
+                    <div class="stat-card">
+                        <div class="stat-top">
+                            <div class="stat-icon purple">
+                                <i data-lucide="indian-rupee"></i>
+                            </div>
+                            <span class="trend positive">↑ 12.8%</span>
+                        </div>
+
+                        <p>Total Revenue</p>
+                        <h2>₹12,84,500</h2>
+                        <small>Compared to previous period</small>
+                    </div>
+
+
+                    <div class="stat-card">
+                        <div class="stat-top">
+                            <div class="stat-icon blue">
+                                <i data-lucide="shopping-bag"></i>
+                            </div>
+                            <span class="trend positive">↑ 8.4%</span>
+                        </div>
+
+                        <p>Total Orders</p>
+                        <h2>1,284</h2>
+                        <small>Compared to previous period</small>
+                    </div>
+
+
+                    <div class="stat-card">
+                        <div class="stat-top">
+                            <div class="stat-icon orange">
+                                <i data-lucide="wallet"></i>
+                            </div>
+                            <span class="trend negative">↓ 3.2%</span>
+                        </div>
+
+                        <p>Total Expenses</p>
+                        <h2>₹4,28,200</h2>
+                        <small>Compared to previous period</small>
+                    </div>
+
+
+                    <div class="stat-card">
+                        <div class="stat-top">
+                            <div class="stat-icon green">
+                                <i data-lucide="chart-no-axes-combined"></i>
+                            </div>
+                            <span class="trend positive">↑ 16.5%</span>
+                        </div>
+
+                        <p>Net Profit</p>
+                        <h2>₹8,56,300</h2>
+                        <small>Compared to previous period</small>
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- CHART AND AI INSIGHTS -->
+            <section class="analytics-grid">
+
+                <div class="panel revenue-panel">
+
+                    <div class="panel-header">
+                        <div>
+                            <h3>Revenue Analytics</h3>
+                            <p>Monthly revenue performance</p>
+                        </div>
+
+                        <button class="more-btn" id="revenueMore">
+                            <i data-lucide="more-horizontal"></i>
+                        </button>
+                    </div>
+
+                    <div class="revenue-summary">
+                        <h2>₹12,84,500</h2>
+                        <span class="trend positive">↑ 12.8%</span>
+                    </div>
+
+                    <div class="chart-area">
+                        <div class="chart-y-axis">
+                            <span>15L</span>
+                            <span>10L</span>
+                            <span>5L</span>
+                            <span>0</span>
+                        </div>
+
+                        <div class="chart-bars">
+
+                            <div class="bar-group">
+                                <div class="bar" style="height:45%"></div>
+                                <span>Jan</span>
+                            </div>
+
+                            <div class="bar-group">
+                                <div class="bar" style="height:60%"></div>
+                                <span>Feb</span>
+                            </div>
+
+                            <div class="bar-group">
+                                <div class="bar" style="height:48%"></div>
+                                <span>Mar</span>
+                            </div>
+
+                            <div class="bar-group">
+                                <div class="bar" style="height:75%"></div>
+                                <span>Apr</span>
+                            </div>
+
+                            <div class="bar-group">
+                                <div class="bar" style="height:65%"></div>
+                                <span>May</span>
+                            </div>
+
+                            <div class="bar-group">
+                                <div class="bar active-bar" style="height:90%"></div>
+                                <span>Jun</span>
+                            </div>
+
+                            <div class="bar-group">
+                                <div class="bar" style="height:70%"></div>
+                                <span>Jul</span>
+                            </div>
+
+                        </div>
+                    </div>
+
+                </div>
+
+
+                <div class="panel ai-panel">
+
+                    <div class="ai-heading">
+                        <div class="ai-icon">
+                            <i data-lucide="sparkles"></i>
+                        </div>
+
+                        <div>
+                            <h3>AI Business Insights</h3>
+                            <p>Powered by ZYNX Intelligence</p>
+                        </div>
+
+                        <span class="ai-live">LIVE</span>
+                    </div>
+
+                    <div class="insight-card">
+                        <div class="insight-icon green">
+                            <i data-lucide="trending-up"></i>
+                        </div>
+
+                        <div>
+                            <h4>Revenue Growth</h4>
+                            <p>Your revenue has increased by 12.8% this month.</p>
+                        </div>
+                    </div>
+
+                    <div class="insight-card">
+                        <div class="insight-icon orange">
+                            <i data-lucide="alert-triangle"></i>
+                        </div>
+
+                        <div>
+                            <h4>Stock Alert</h4>
+                            <p>5 products are running low on inventory.</p>
+                        </div>
+                    </div>
+
+                    <div class="insight-card">
+                        <div class="insight-icon purple">
+                            <i data-lucide="lightbulb"></i>
+                        </div>
+
+                        <div>
+                            <h4>AI Recommendation</h4>
+                            <p>Review purchase costs to improve your profit margin.</p>
+                        </div>
+                    </div>
+
+                    <button class="ai-action-btn" id="askAI">
+                        <i data-lucide="sparkles"></i>
+                        Ask ZYNX AI
+                        <i data-lucide="arrow-up-right"></i>
+                    </button>
+
+                </div>
+
+            </section>
+
+
+            <!-- INVENTORY -->
+            <section class="panel table-panel" id="inventory">
+
+                <div class="panel-header">
+                    <div>
+                        <h3>Inventory Management</h3>
+                        <p>Monitor your products and stock levels.</p>
+                    </div>
+
+                    <button class="secondary-btn small-btn" id="addProduct">
+                        <i data-lucide="plus"></i>
+                        Add Product
+                    </button>
+                </div>
+
+                <div class="table-responsive">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>PRODUCT</th>
+                                <th>SKU</th>
+                                <th>CATEGORY</th>
+                                <th>STOCK</th>
+                                <th>PRICE</th>
+                                <th>STATUS</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="inventoryTable">
+
+                            <tr>
+                                <td><strong>Wireless Headphones</strong></td>
+                                <td>ZYX-001</td>
+                                <td>Electronics</td>
+                                <td>125 Units</td>
+                                <td>₹2,499</td>
+                                <td><span class="badge in-stock">In Stock</span></td>
+                            </tr>
+
+                            <tr>
+                                <td><strong>Smart Watch Pro</strong></td>
+                                <td>ZYX-002</td>
+                                <td>Accessories</td>
+                                <td>08 Units</td>
+                                <td>₹4,999</td>
+                                <td><span class="badge low-stock">Low Stock</span></td>
+                            </tr>
+
+                            <tr>
+                                <td><strong>Bluetooth Speaker</strong></td>
+                                <td>ZYX-003</td>
+                                <td>Electronics</td>
+                                <td>75 Units</td>
+                                <td>₹1,899</td>
+                                <td><span class="badge in-stock">In Stock</span></td>
+                            </tr>
+
+                            <tr>
+                                <td><strong>USB Type-C Cable</strong></td>
+                                <td>ZYX-004</td>
+                                <td>Accessories</td>
+                                <td>03 Units</td>
+                                <td>₹399</td>
+                                <td><span class="badge out-stock">Critical Stock</span></td>
+                            </tr>
+
+                        </tbody>
+                    </table>
+                </div>
+
+            </section>
+
+
+            <!-- PURCHASE AND SALES -->
+            <section class="two-column-grid">
+
+                <div class="panel table-panel" id="purchases">
+
+                    <div class="panel-header">
+                        <div>
+                            <h3>Recent Purchases</h3>
+                            <p>Latest supplier transactions.</p>
+                        </div>
+
+                        <button class="text-btn" id="viewPurchases">View All</button>
+                    </div>
+
+                    <div class="mini-list">
+
+                        <div class="mini-row">
+                            <div class="mini-avatar purple">AM</div>
+                            <div class="mini-info">
+                                <h4>ABC Manufacturing</h4>
+                                <p>PO-2026-001</p>
+                            </div>
+                            <div class="mini-amount">
+                                <strong>₹45,000</strong>
+                                <span class="badge completed">Received</span>
+                            </div>
+                        </div>
+
+                        <div class="mini-row">
+                            <div class="mini-avatar blue">SK</div>
+                            <div class="mini-info">
+                                <h4>Shree Enterprises</h4>
+                                <p>PO-2026-002</p>
+                            </div>
+                            <div class="mini-amount">
+                                <strong>₹28,500</strong>
+                                <span class="badge pending">Pending</span>
+                            </div>
+                        </div>
+
+                        <div class="mini-row">
+                            <div class="mini-avatar orange">GT</div>
+                            <div class="mini-info">
+                                <h4>Global Traders</h4>
+                                <p>PO-2026-003</p>
+                            </div>
+                            <div class="mini-amount">
+                                <strong>₹62,000</strong>
+                                <span class="badge completed">Received</span>
+                            </div>
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <div class="panel table-panel" id="sales">
+
+                    <div class="panel-header">
+                        <div>
+                            <h3>Recent Sales</h3>
+                            <p>Latest customer orders.</p>
+                        </div>
+
+                        <button class="text-btn" id="viewSales">View All</button>
+                    </div>
+
+                    <div class="mini-list">
+
+                        <div class="mini-row">
+                            <div class="mini-avatar green">RK</div>
+                            <div class="mini-info">
+                                <h4>Rahul Kumar</h4>
+                                <p>SO-2026-101</p>
+                            </div>
+                            <div class="mini-amount">
+                                <strong>₹12,500</strong>
+                                <span class="badge completed">Paid</span>
+                            </div>
+                        </div>
+
+                        <div class="mini-row">
+                            <div class="mini-avatar purple">AS</div>
+                            <div class="mini-info">
+                                <h4>Ajay Sharma</h4>
+                                <p>SO-2026-102</p>
+                            </div>
+                            <div class="mini-amount">
+                                <strong>₹8,900</strong>
+                                <span class="badge pending">Pending</span>
+                            </div>
+                        </div>
+
+                        <div class="mini-row">
+                            <div class="mini-avatar blue">PM</div>
+                            <div class="mini-info">
+                                <h4>Priya Mehta</h4>
+                                <p>SO-2026-103</p>
+                            </div>
+                            <div class="mini-amount">
+                                <strong>₹21,000</strong>
+                                <span class="badge completed">Paid</span>
+                            </div>
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- FINANCE AND WAREHOUSE -->
+            <section class="two-column-grid">
+
+                <div class="panel finance-panel" id="finance">
+
+                    <div class="panel-header">
+                        <div>
+                            <h3>Finance Overview</h3>
+                            <p>Income and expense summary.</p>
+                        </div>
+
+                        <i data-lucide="wallet" class="panel-heading-icon"></i>
+                    </div>
+
+                    <div class="finance-row">
+                        <span>Total Income</span>
+                        <strong class="income-text">₹12,84,500</strong>
+                    </div>
+
+                    <div class="finance-row">
+                        <span>Total Expenses</span>
+                        <strong>₹4,28,200</strong>
+                    </div>
+
+                    <div class="finance-row">
+                        <span>Outstanding Payments</span>
+                        <strong>₹1,25,000</strong>
+                    </div>
+
+                    <div class="finance-row total-row">
+                        <span>Net Profit</span>
+                        <strong>₹8,56,300</strong>
+                    </div>
+
+                </div>
+
+
+                <div class="panel warehouse-panel" id="warehouse">
+
+                    <div class="panel-header">
+                        <div>
+                            <h3>Warehouse Overview</h3>
+                            <p>Stock distribution across locations.</p>
+                        </div>
+
+                        <button class="text-btn" id="manageWarehouse">Manage</button>
+                    </div>
+
+                    <div class="warehouse-item">
+                        <div class="warehouse-icon purple">
+                            <i data-lucide="warehouse"></i>
+                        </div>
+
+                        <div class="warehouse-details">
+                            <h4>Main Warehouse</h4>
+                            <p>1,250 Products</p>
+                        </div>
+
+                        <span class="warehouse-status">Active</span>
+                    </div>
+
+                    <div class="warehouse-item">
+                        <div class="warehouse-icon blue">
+                            <i data-lucide="store"></i>
+                        </div>
+
+                        <div class="warehouse-details">
+                            <h4>Retail Store</h4>
+                            <p>580 Products</p>
+                        </div>
+
+                        <span class="warehouse-status">Active</span>
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- REPORTS -->
+            <section class="panel reports-panel" id="reports">
+
+                <div class="panel-header">
+                    <div>
+                        <h3>Business Reports</h3>
+                        <p>Access important business reports.</p>
+                    </div>
+                </div>
+
+                <div class="reports-grid">
+
+                    <button class="report-card" data-report="Sales Report">
+                        <i data-lucide="chart-line"></i>
+                        <span>Sales Report</span>
+                        <i data-lucide="arrow-up-right"></i>
+                    </button>
+
+                    <button class="report-card" data-report="Inventory Report">
+                        <i data-lucide="package"></i>
+                        <span>Inventory Report</span>
+                        <i data-lucide="arrow-up-right"></i>
+                    </button>
+
+                    <button class="report-card" data-report="Profit & Loss">
+                        <i data-lucide="file-bar-chart"></i>
+                        <span>Profit & Loss</span>
+                        <i data-lucide="arrow-up-right"></i>
+                    </button>
+
+                    <button class="report-card" data-report="Purchase Report">
+                        <i data-lucide="shopping-cart"></i>
+                        <span>Purchase Report</span>
+                        <i data-lucide="arrow-up-right"></i>
+                    </button>
+
+                </div>
+
+            </section>
+
+
+            <footer class="erp-footer">
+                <p>© 2026 ZYNX Technologies. All rights reserved.</p>
+                <p>Intelligent Business Management Platform</p>
+            </footer>
+
+        </div>
+
+    </main>
+
+</div>
+
+<script src="erp.js"></script>
+<script>
+    lucide.createIcons();
+</script>
+
+</body>
+</html>
